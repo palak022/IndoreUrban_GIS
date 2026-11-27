@@ -1,0 +1,13 @@
+id,name,category,zone,lat,lon,daily_footfall,capacity_index,buffer_km,notes
+LOC-01,MY Hospital (Maharaja Yeshwantrao),Healthcare,Central Indore,22.7145,75.8841,4800,92,1.5,Primary government tertiary healthcare hub
+LOC-02,Bombay Hospital Indore,Healthcare,Ring Road East,22.7533,75.9037,3400,85,1.5,Major multi-specialty private hospital
+LOC-03,CHL Hospital,Healthcare,AB Road,22.7342,75.8906,2900,80,1.5,Key cardiac and emergency care facility
+LOC-04,Indore Junction Railway Station,Transit,Central Indore,22.7177,75.8683,18500,95,1.2,Primary intercity rail transit node
+LOC-05,Sarwate Bus Stand,Transit,Central Indore,22.7131,75.8716,14200,90,1.0,High-density regional bus terminal
+LOC-06,Devi Ahilya Bai Holkar Airport,Transit,West Indore,22.7218,75.8011,9600,78,2.0,International & domestic aviation gateway
+LOC-07,Vijay Nagar Square,Commercial,North-East Corridor,22.7532,75.8937,15400,94,1.2,"Major IT, corporate, and retail intersection"
+LOC-08,Treasure Island Mall (TI),Commercial,MG Road,22.7244,75.8784,11200,88,1.0,Central retail & entertainment hub
+LOC-09,Rajwada Palace & Sarafa,Cultural & Crowd Zone,Old City Core,22.7186,75.8557,16800,97,1.0,High crowd density heritage and night market zone
+LOC-10,Chhappan Dukan (56 Shops),Commercial,New Palasia,22.7241,75.8845,12500,91,0.8,Smart street food & pedestrian commercial hub
+LOC-11,Regional Park (Pipliyapala),Green & Environmental,South-East,22.6881,75.8622,6400,74,1.5,Urban lakefront green zone & air/water monitoring site
+LOC-12,Sirpur Lake Wetland,Green & Environmental,West Indore,22.7014,75.8142,2100,65,2.0,Ramsar wetland ecological & LULC conservation zone

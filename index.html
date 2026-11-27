@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indore Urban GIS & Spatial Facility Analytics</title>
+  <!-- Leaflet GIS CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">GIS ANALYTICS</span>
+      <div>
+        <h1>Indore Urban Infrastructure & Crowd Hotspot GIS</h1>
+        <p>Spatial Buffer Analysis, Multi-Layer Overlay & Geodesic Distance Explorer</p>
+      </div>
+    </div>
+    <div class="crs-pill">CRS: WGS 84 / EPSG:4326</div>
+  </header>
+
+  <!-- Main Split Layout -->
+  <main class="workspace">
+    <!-- Left Control & Analytics Sidebar -->
+    <aside class="sidebar">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Active Nodes</div>
+          <div class="kpi-value" id="kpi-count">12</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Daily Footfall</div>
+          <div class="kpi-value" id="kpi-footfall">127,800</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Buffer Zones</div>
+          <div class="kpi-value" id="kpi-buffer">Active</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Avg Load Index</div>
+          <div class="kpi-value" id="kpi-capacity">86%</div>
+        </div>
+      </div>
+
+      <!-- Basemap Switcher -->
+      <div class="panel-section">
+        <div class="panel-title">1. Base Map & Remote Sensing Layer</div>
+        <select id="basemap-select" class="basemap-select">
+          <option value="light" selected>CartoDB Light (Analytical Base)</option>
+          <option value="street">OpenStreetMap (Urban Street Network)</option>
+          <option value="satellite">Esri World Imagery (Satellite View)</option>
+        </select>
+      </div>
+
+      <!-- Spatial Overlays -->
+      <div class="panel-section">
+        <div class="panel-title">2. Spatial Analysis Overlays</div>
+        <div class="control-group">
+          <button id="btn-buffer" class="toggle-btn active">
+            <span>Service Radius Buffers (0.8–2.0 km)</span>
+            <span>ON</span>
+          </button>
+          <button id="btn-heatmap" class="toggle-btn">
+            <span>Crowd & Footfall Density Heatmap</span>
+            <span>OFF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Layer Filtering -->
+      <div class="panel-section">
+        <div class="panel-title">3. Feature Layer Filter</div>
+        <div id="category-filters" class="control-group"></div>
+      </div>
+
+      <!-- Geodesic Distance Calculator -->
+      <div class="panel-section">
+        <div class="panel-title">4. Geodesic Distance Tool (Haversine)</div>
+        <div id="measure-output" class="distance-box">
+          Click any two points on the map to measure straight-line geodesic distance (km).
+        </div>
+      </div>
+
+      <!-- Spatial Feature Directory -->
+      <div class="panel-section">
+        <div class="panel-title">5. Spatial Feature Directory</div>
+        <div id="facility-list" class="facility-list"></div>
+      </div>
+    </aside>
+
+    <!-- Right Interactive GIS Map Canvas -->
+    <section class="map-wrapper">
+      <div id="map"></div>
+      <div class="coord-bar" id="coord-readout">WGS84 (EPSG:4326) | Lat: 22.72400° N, Lon: 75.87000° E</div>
+      <div class="legend-box">
+        <strong>GIS Layer Legend</strong>
+        <div class="legend-item"><span class="dot" style="background:#dc2626;"></span> Healthcare (1.5 km buffer)</div>
+        <div class="legend-item"><span class="dot" style="background:#1d4ed8;"></span> Transit Hubs (1.0–2.0 km)</div>
+        <div class="legend-item"><span class="dot" style="background:#0f766e;"></span> Commercial Zones</div>
+        <div class="legend-item"><span class="dot" style="background:#d97706;"></span> Cultural & Crowd Zones</div>
+        <div class="legend-item"><span class="dot" style="background:#15803d;"></span> Environmental / Wetlands</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Leaflet JS & Heatmap Plugin -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+  <!-- Project Data & GIS Logic -->
+  <script src="assets/spatial_data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
